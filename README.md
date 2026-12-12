@@ -5,7 +5,7 @@ App Flutter para consultar brechas de datos públicas y verificar si una contras
 ## Autor
 
 - **Estudiante:** Javier Cueva ([@javierfcueva](https://github.com/javierfcueva))
-- **Asignatura:** Programación para Dispositivos Móviles
+- **Asignatura:** Desarrollo de Aplicaciones Móviles
 - **Docente:** Gregorio Cruz
 - **Universidad Ecotec**
 
