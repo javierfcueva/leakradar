@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/breach_list_screen.dart';
+import 'screens/home_screen.dart';
 import 'services/watchlist_service.dart';
 import 'theme/app_theme.dart';
 
@@ -19,7 +19,7 @@ class LeakRadarApp extends StatelessWidget {
       title: 'LeakRadar',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
-      home: const BreachListScreen(),
+      home: const HomeScreen(),
     );
   }
 }
