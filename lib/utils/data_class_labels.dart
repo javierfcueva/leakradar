@@ -15,6 +15,7 @@ class DataClassLabels {
     'Education levels': 'Nivel educativo',
     'Email addresses': 'Correos electrónicos',
     'Employers': 'Empleadores',
+    'Forum posts': 'Publicaciones en foros',
     'Genders': 'Géneros',
     'Geographic locations': 'Ubicaciones geográficas',
     'Government issued IDs': 'Documentos de identidad',
