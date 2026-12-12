@@ -1,17 +1,28 @@
-# leakradar
+# LeakRadar
 
-Explorador de brechas de datos y verificador de contraseñas filtradas
+App Flutter para consultar brechas de datos públicas y verificar si una contraseña aparece en filtraciones. Usa la API de [Have I Been Pwned](https://haveibeenpwned.com).
 
-## Getting Started
+## Autor
 
-This project is a starting point for a Flutter application.
+- **Estudiante:** Javier Cueva ([@javierfcueva](https://github.com/javierfcueva))
+- **Asignatura:** Programación para Dispositivos Móviles
+- **Docente:** Gregorio Cruz
+- **Universidad Ecotec**
 
-A few resources to get you started if this is your first Flutter project:
+## Estado
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+En desarrollo. Disponible:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Lista de brechas con búsqueda y orden.
+- Detalle de cada brecha.
+
+## Ejecutar
+
+```bash
+git clone https://github.com/javierfcueva/leakradar.git
+cd leakradar
+flutter pub get
+flutter run
+```
+
+Requiere Flutter 3.50 o superior.
