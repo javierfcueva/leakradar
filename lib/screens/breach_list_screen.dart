@@ -175,16 +175,18 @@ class _BreachListScreenState extends State<BreachListScreen> {
       valueListenable: WatchlistService.instance.items,
       builder: (context, watched, _) {
         final names = watched.map((b) => b.name).toSet();
-        return ListView.separated(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        return ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           itemCount: visible.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 8),
           itemBuilder: (context, index) {
             final breach = visible[index];
-            return BreachCard(
-              breach: breach,
-              isWatched: names.contains(breach.name),
-              onTap: () => _openDetail(breach),
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: BreachCard(
+                breach: breach,
+                isWatched: names.contains(breach.name),
+                onTap: () => _openDetail(breach),
+              ),
             );
           },
         );

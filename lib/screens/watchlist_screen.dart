@@ -25,19 +25,21 @@ class WatchlistScreen extends StatelessWidget {
                   'Abre una y toca "Vigilar esta brecha".',
             );
           }
-          return ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+          return ListView.builder(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             itemCount: watched.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
               final breach = watched[index];
-              return BreachCard(
-                breach: breach,
-                isWatched: true,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => BreachDetailScreen(breach: breach),
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: BreachCard(
+                  breach: breach,
+                  isWatched: true,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => BreachDetailScreen(breach: breach),
+                    ),
                   ),
                 ),
               );
