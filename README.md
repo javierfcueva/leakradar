@@ -27,6 +27,7 @@ Sin conexión, la app muestra el error y el botón **Reintentar**:
 
 - **Brechas:** más de 1.000 brechas con logo, dominio, fecha, cuentas afectadas y aviso si se filtraron contraseñas.
 - **Búsqueda y orden:** por empresa o dominio; orden por más recientes, más cuentas o nombre.
+- **Filtro por tipo de dato:** muestra solo las brechas que expusieron un tipo de dato (contraseñas, teléfonos...), con cuántas brechas tiene cada uno.
 - **Detalle:** cifras, tipos de datos expuestos y descripción del incidente.
 - **Vigilancia:** las brechas marcadas se guardan en el teléfono, siguen ahí al reabrir la app y se ven sin conexión.
 - **Verificador de contraseñas:** consulta si una contraseña apareció en filtraciones sin enviarla. Solo sale del teléfono el prefijo de 5 caracteres de su hash SHA-1 (k-anonimato), y la pantalla muestra qué se envió y qué se quedó en el teléfono.
@@ -127,12 +128,13 @@ test('solo envía el prefijo del hash, nunca la contraseña', () async {
 5. La URL solo lleva los 5 primeros caracteres del hash (`5BAA6`); la contraseña y el resto del hash no salen del teléfono.
 6. La petición pide relleno, para que el tamaño de la respuesta no revele el prefijo.
 
-Pruebas incluidas (23, todas pasan):
+Pruebas incluidas (30, todas pasan):
 
 - `test/models/breach_test.dart`: conversión desde JSON, campos faltantes, ida y vuelta `toJson`/`fromJson` y limpieza del HTML.
 - `test/services/breach_service_test.dart`: orden por fecha, error 503, respuesta que no es JSON, falta de red y límite de consultas (429).
 - `test/services/password_service_test.dart`: división del hash, lectura de la respuesta, privacidad del envío y contraseña no encontrada.
 - `test/services/watchlist_service_test.dart`: agregar y quitar, recuperar la lista al recargar y descartar registros dañados.
+- `test/utils/breach_filters_test.dart`: conteo de brechas por tipo de dato y filtro por tipo (llegaron con el filtro por tipo de dato).
 - `test/utils/validators_test.dart`: las 4 reglas del formulario.
 - `test/widgets/password_check_screen_test.dart`: error de validación sin consultar la API, resultado con conteo y prefijo, y error de red con reintento.
 
@@ -161,7 +163,6 @@ Pruebas incluidas (23, todas pasan):
 ## Pendiente
 
 - Actualizar la lista al deslizar hacia abajo.
-- Filtrar brechas por tipo de dato expuesto.
 - Guardar la última lista descargada para abrirla sin conexión.
 - Compartir una brecha.
 
