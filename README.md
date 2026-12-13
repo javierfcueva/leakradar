@@ -168,6 +168,10 @@ Pruebas incluidas (30, todas pasan):
 - Guardar la última lista descargada para abrirla sin conexión.
 - Compartir una brecha.
 
+## Uso de IA
+
+Usé Claude como apoyo en cuatro puntos: entender cómo simular respuestas HTTP en las pruebas, generar un primer borrador de las pruebas de los servicios, autocompletar código repetitivo y revisar la ortografía del README. El autocompletado lo usé solo en los campos de `fromJson`/`toJson` del modelo `Breach` y en el mapa de traducciones de los tipos de datos; revisé cada campo contra la respuesta real de la API. Adapté las pruebas a mis clases y a los mensajes de error de la app, y verifiqué que pasaran con `flutter test`. Código asistido: `lib/models/breach.dart` (commit `ce4057c`), `lib/utils/data_class_labels.dart` (commit `0ac0929`), `test/services/breach_service_test.dart` (commit `731208a`) y `test/services/password_service_test.dart` (commit `44b5f94`). La declaración firmada está en la última página del informe.
+
 ## Enlaces
 
 - **APK:** [leakradar-v1.1.0.apk](https://github.com/javierfcueva/leakradar/releases/tag/v1.1.0) (en Releases)
