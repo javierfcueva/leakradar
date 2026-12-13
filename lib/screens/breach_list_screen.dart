@@ -5,8 +5,11 @@ import '../services/breach_service.dart';
 import '../services/watchlist_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../utils/breach_filters.dart';
+import '../utils/data_class_labels.dart';
 import '../utils/formatters.dart';
 import '../widgets/breach_card.dart';
+import '../widgets/data_class_filter_sheet.dart';
 import '../widgets/state_views.dart';
 import 'breach_detail_screen.dart';
 
@@ -27,11 +30,14 @@ class _BreachListScreenState extends State<BreachListScreen> {
   final _searchController = TextEditingController();
   String _query = '';
   BreachSort _sort = BreachSort.recent;
+  String? _dataClass;
+  // Brechas ya descargadas; el filtro las necesita para contar los tipos.
+  List<Breach> _all = const [];
 
   @override
   void initState() {
     super.initState();
-    _future = _service.fetchBreaches();
+    _future = _load();
   }
 
   @override
@@ -40,13 +46,32 @@ class _BreachListScreenState extends State<BreachListScreen> {
     super.dispose();
   }
 
+  Future<List<Breach>> _load() async {
+    final all = await _service.fetchBreaches();
+    if (mounted) setState(() => _all = all);
+    return all;
+  }
+
   void _retry() {
-    setState(() => _future = _service.fetchBreaches());
+    setState(() {
+      _all = const [];
+      _future = _load();
+    });
+  }
+
+  Future<void> _openFilter() async {
+    final result = await showDataClassFilterSheet(
+      context,
+      counts: BreachFilters.dataClassCounts(_all),
+      selected: _dataClass,
+    );
+    if (result != null) setState(() => _dataClass = result.dataClass);
   }
 
   List<Breach> _visible(List<Breach> all) {
     final q = _query.trim().toLowerCase();
-    final result = all
+    // El filtro por tipo va primero; la búsqueda y el orden trabajan sobre eso.
+    final result = BreachFilters.byDataClass(all, _dataClass)
         .where((b) =>
             q.isEmpty ||
             b.title.toLowerCase().contains(q) ||
@@ -80,6 +105,16 @@ class _BreachListScreenState extends State<BreachListScreen> {
           TextSpan(text: 'Radar', style: TextStyle(color: AppColors.teal)),
         ])),
         actions: [
+          Badge(
+            isLabelVisible: _dataClass != null,
+            backgroundColor: AppColors.teal,
+            child: IconButton(
+              icon: const Icon(Icons.filter_list),
+              tooltip: 'Filtrar por tipo de dato',
+              // Sin datos descargados no hay tipos que contar.
+              onPressed: _all.isEmpty ? null : _openFilter,
+            ),
+          ),
           PopupMenuButton<BreachSort>(
             icon: const Icon(Icons.sort),
             tooltip: 'Ordenar',
@@ -108,7 +143,8 @@ class _BreachListScreenState extends State<BreachListScreen> {
           final all = snapshot.data ?? [];
           return Column(
             children: [
-              _buildHeader(all),
+              // El encabezado cuenta solo las brechas del tipo elegido.
+              _buildHeader(BreachFilters.byDataClass(all, _dataClass)),
               Expanded(child: _buildList(_visible(all))),
             ],
           );
@@ -159,6 +195,14 @@ class _BreachListScreenState extends State<BreachListScreen> {
               ],
             ),
           ),
+          if (_dataClass case final dataClass?)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: InputChip(
+                label: Text('Tipo: ${DataClassLabels.of(dataClass)}'),
+                onDeleted: () => setState(() => _dataClass = null),
+              ),
+            ),
         ],
       ),
     );
