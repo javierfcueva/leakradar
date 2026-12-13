@@ -11,7 +11,7 @@ App Flutter para consultar brechas de datos públicas y verificar si una contras
 | **Asignatura** | Desarrollo de Aplicaciones Móviles |
 | **Docente** | Gregorio Cruz |
 | **Institución** | Universidad Ecotec |
-| **Colaboradores** | _Pendiente_ |
+| **Colaboradores** | Marco Romero ([@MarkRom](https://github.com/MarkRom)), Wilmer Echeverría ([@wecheverria-ecotec](https://github.com/wecheverria-ecotec)), Josué Chiriboga ([@JoseChiribogaMite](https://github.com/JoseChiribogaMite)) |
 
 ## Capturas
 
@@ -158,7 +158,9 @@ Pruebas incluidas (30, todas pasan):
 
 | Pull Request | Autor | Mejora | Estado |
 |---|---|---|---|
-| _Pendiente_ | | | |
+| [#5](https://github.com/javierfcueva/leakradar/pull/5) | Marco Romero | Funcional: filtro de brechas por tipo de dato (issue #4) | Fusionado |
+| [#2](https://github.com/javierfcueva/leakradar/pull/2) | Wilmer Echeverría | Calidad: componente accesible `SecurityTipBanner` y pruebas de widget (issue #1) | Cambios solicitados |
+| — | Josué Chiriboga | Funcional: compartir una brecha (issue #3) | Sin PR |
 
 ## Pendiente
 
@@ -168,7 +170,7 @@ Pruebas incluidas (30, todas pasan):
 
 ## Enlaces
 
-- **APK:** _Pendiente_ (en Releases)
+- **APK:** [leakradar-v1.1.0.apk](https://github.com/javierfcueva/leakradar/releases/tag/v1.1.0) (en Releases)
 
 ---
 
