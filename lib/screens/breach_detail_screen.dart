@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/breach.dart';
+import '../services/breach_share_service.dart';
 import '../services/watchlist_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -12,7 +13,29 @@ import '../widgets/section_label.dart';
 class BreachDetailScreen extends StatelessWidget {
   final Breach breach;
 
-  const BreachDetailScreen({super.key, required this.breach});
+  /// Servicio que abre el diálogo nativo para compartir la brecha.
+  final BreachShareService shareService;
+
+  const BreachDetailScreen({
+    super.key,
+    required this.breach,
+    this.shareService = const BreachShareService(),
+  });
+
+  Future<void> _share(BuildContext context) async {
+    try {
+      await shareService.share(breach);
+    } catch (_) {
+      // Si el sistema no puede abrir el diálogo, se avisa sin romper la pantalla.
+      if (!context.mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(
+          content: Text('No se pudo compartir la brecha.'),
+        ));
+    }
+  }
 
   Future<void> _toggleWatch(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -29,7 +52,15 @@ class BreachDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share_outlined),
+            tooltip: 'Compartir brecha',
+            onPressed: () => _share(context),
+          ),
+        ],
+      ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
